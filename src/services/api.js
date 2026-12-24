@@ -37,7 +37,10 @@ export function logoutUser() {
 }
 
 export function getCurrentUser() {
+  const token = sessionStorage.getItem("kodflix_token");
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
   return request("/me", {
     method: "GET",
+    headers,
   });
 }

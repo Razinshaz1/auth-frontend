@@ -64,6 +64,7 @@ export default function Dashboard() {
         if (!active) return;
 
         if (!result.ok || !result.data?.username) {
+          sessionStorage.removeItem("kodflix_token");
           localStorage.removeItem("username");
           navigate("/login", { replace: true });
           return;
@@ -74,6 +75,7 @@ export default function Dashboard() {
         setAuthChecking(false);
       } catch {
         if (!active) return;
+        sessionStorage.removeItem("kodflix_token");
         localStorage.removeItem("username");
         navigate("/login", { replace: true });
       }
@@ -176,6 +178,7 @@ export default function Dashboard() {
     try {
       await logoutUser();
     } finally {
+      sessionStorage.removeItem("kodflix_token");
       localStorage.removeItem("username");
       navigate("/login", { replace: true });
     }

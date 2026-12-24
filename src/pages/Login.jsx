@@ -37,7 +37,11 @@ export default function Login() {
       });
 
       if (result.status === 200) {
-        const loggedInUsername = result.data?.username || username;
+        if (result.data?.token) {
+          sessionStorage.setItem("kodflix_token", result.data.token);
+        }
+        const loggedInUsername =
+          result.data?.user?.username || result.data?.username || username;
         localStorage.setItem("username", loggedInUsername);
         navigate("/dashboard", {
           replace: true,
