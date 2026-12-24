@@ -1,14 +1,27 @@
-import { useRef } from "react";
-import { TMDB_IMAGE_W500 } from "../services/tmdbApi.js";
+import { useRef, useState } from "react";
+import { TMDB_IMAGE_W342 } from "../services/tmdbApi.js";
 
 function getDisplayTitle(item) {
   return item.title || item.name || item.original_title || item.original_name || "Untitled";
 }
 
+function getImagePath(item) {
+  return item?.poster_path || item?.backdrop_path || null;
+}
+
 export default function MovieRow({ title, movies = [], onSelect }) {
   const trackRef = useRef(null);
+  const [failedIds, setFailedIds] = useState({});
 
-  const visibleMovies = movies.filter((item) => item && item.poster_path);
+  const visibleMovies = movies.filter((item) => {
+    if (!item || !getImagePath(item)) return false;
+    const key = `${item.media_type || "item"}-${item.id}`;
+    return !failedIds[key];
+  });
+
+  function handleImageError(key) {
+    setFailedIds((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
+  }
 
   function scrollByDirection(direction) {
     if (!trackRef.current) return;
@@ -40,19 +53,23 @@ export default function MovieRow({ title, movies = [], onSelect }) {
         <div className="kodflix-row-track" ref={trackRef}>
           {visibleMovies.map((item) => {
             const name = getDisplayTitle(item);
+            const key = `${item.media_type || "item"}-${item.id}`;
+            const imagePath = getImagePath(item);
             return (
               <button
-                key={`${item.media_type || "item"}-${item.id}`}
+                key={key}
                 type="button"
                 className="kodflix-poster-card"
                 onClick={() => onSelect?.(item)}
                 title={name}
               >
                 <img
-                  src={`${TMDB_IMAGE_W500}${item.poster_path}`}
+                  src={`${TMDB_IMAGE_W342}${imagePath}`}
                   alt={name}
                   className="kodflix-poster-img"
                   loading="lazy"
+                  decoding="async"
+                  onError={() => handleImageError(key)}
                 />
                 <span className="kodflix-poster-overlay">
                   <span className="kodflix-poster-name">{name}</span>

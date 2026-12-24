@@ -374,9 +374,18 @@ body {
   max-height: 760px;
   display: flex;
   align-items: flex-end;
-  background-size: cover;
-  background-position: center 22%;
-  background-repeat: no-repeat;
+  background-color: #181818;
+  overflow: hidden;
+}
+
+.kodflix-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  pointer-events: none;
 }
 
 .kodflix-hero-spacer {

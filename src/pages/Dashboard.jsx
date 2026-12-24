@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import MovieRow from "../components/MovieRow.jsx";
 import { getCurrentUser, logoutUser } from "../services/api.js";
 import {
-  TMDB_IMAGE_ORIGINAL,
+  TMDB_IMAGE_BACKDROP,
   TMDB_IMAGE_W500,
   fetchActionMovies,
   fetchComedyMovies,
@@ -49,6 +49,7 @@ export default function Dashboard() {
   const [scrolled, setScrolled] = useState(false);
   const [moviesByRow, setMoviesByRow] = useState({});
   const [heroMovie, setHeroMovie] = useState(null);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [tmdbLoading, setTmdbLoading] = useState(true);
   const [tmdbError, setTmdbError] = useState("");
 
@@ -125,42 +126,38 @@ export default function Dashboard() {
 
       setTmdbLoading(true);
       setTmdbError("");
+      setHeroImgFailed(false);
 
-      const results = await Promise.allSettled(
-        ROW_CONFIG.map((row) => row.fetcher())
+      const requests = ROW_CONFIG.map((row) =>
+        row.fetcher().then((items) => {
+          if (!active) return items;
+
+          setMoviesByRow((prev) => ({ ...prev, [row.key]: items }));
+
+          if (row.key === "trending") {
+            const candidates = items.filter(
+              (item) => item && (item.backdrop_path || item.poster_path)
+            );
+            if (candidates.length > 0) {
+              const randomIndex = Math.floor(Math.random() * candidates.length);
+              setHeroMovie(candidates[randomIndex]);
+            }
+            setTmdbLoading(false);
+          }
+
+          return items;
+        })
       );
+
+      const results = await Promise.allSettled(requests);
 
       if (!active) return;
 
-      const nextData = {};
-      let firstError = "";
-      let loadedCount = 0;
-
-      results.forEach((result, index) => {
-        const key = ROW_CONFIG[index].key;
-        if (result.status === "fulfilled") {
-          nextData[key] = result.value;
-          loadedCount += 1;
-        } else {
-          nextData[key] = [];
-          if (!firstError) {
-            firstError = result.reason?.message || "Failed to load movies from TMDB.";
-          }
-        }
-      });
-
-      setMoviesByRow(nextData);
-
-      const trendingWithBackdrop = (nextData.trending || []).filter(
-        (item) => item && item.backdrop_path
-      );
-      if (trendingWithBackdrop.length > 0) {
-        const randomIndex = Math.floor(Math.random() * trendingWithBackdrop.length);
-        setHeroMovie(trendingWithBackdrop[randomIndex]);
-      }
-
-      if (loadedCount === 0 && firstError) {
-        setTmdbError(firstError);
+      const failed = results.filter((r) => r.status === "rejected");
+      if (failed.length === results.length) {
+        setTmdbError(
+          failed[0]?.reason?.message || "Failed to load movies from TMDB."
+        );
       }
 
       setTmdbLoading(false);
@@ -204,6 +201,14 @@ export default function Dashboard() {
 
   const heroTitle = getTitle(heroMovie);
   const heroInList = heroMovie ? myList.includes(heroMovie.id) : false;
+  const heroBackdropSrc =
+    heroMovie && !heroImgFailed
+      ? heroMovie.backdrop_path
+        ? `${TMDB_IMAGE_BACKDROP}${heroMovie.backdrop_path}`
+        : heroMovie.poster_path
+          ? `${TMDB_IMAGE_W500}${heroMovie.poster_path}`
+          : ""
+      : "";
 
   return (
     <div className="kodflix-page">
@@ -227,13 +232,17 @@ export default function Dashboard() {
 
       <main className="kodflix-main">
         {heroMovie ? (
-          <section
-            className="kodflix-hero"
-            style={{
-              backgroundImage: `url("${TMDB_IMAGE_ORIGINAL}${heroMovie.backdrop_path}")`,
-            }}
-            aria-label="Featured title"
-          >
+          <section className="kodflix-hero" aria-label="Featured title">
+            {heroBackdropSrc && (
+              <img
+                src={heroBackdropSrc}
+                alt={heroTitle}
+                className="kodflix-hero-bg"
+                decoding="async"
+                fetchPriority="high"
+                onError={() => setHeroImgFailed(true)}
+              />
+            )}
             <div className="kodflix-hero-vignette" />
             <div className="kodflix-hero-content">
               <h1 className="kodflix-hero-title">{heroTitle}</h1>
@@ -317,7 +326,7 @@ export default function Dashboard() {
                 style={{
                   backgroundImage: `url("${
                     selectedItem.backdrop_path
-                      ? `${TMDB_IMAGE_ORIGINAL}${selectedItem.backdrop_path}`
+                      ? `${TMDB_IMAGE_BACKDROP}${selectedItem.backdrop_path}`
                       : `${TMDB_IMAGE_W500}${selectedItem.poster_path}`
                   }")`,
                 }}
