@@ -35,3 +35,9 @@ export function logoutUser() {
     method: "POST",
   });
 }
+
+export function getCurrentUser() {
+  return request("/me", {
+    method: "GET",
+  });
+}

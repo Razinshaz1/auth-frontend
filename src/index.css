@@ -256,3 +256,525 @@ body {
     font-size: 20px;
   }
 }
+
+/* ===========================
+   KodFlix Dashboard Theme
+   =========================== */
+
+.kodflix-page {
+  min-height: 100vh;
+  background-color: #111111;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.kodflix-loading-screen {
+  min-height: 100vh;
+  background-color: #111111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.kodflix-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  border-top-color: #e50914;
+  border-radius: 50%;
+  animation: kodflix-spin 0.75s linear infinite;
+}
+
+@keyframes kodflix-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.kodflix-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0) 100%);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kodflix-navbar.scrolled {
+  background: rgba(17, 17, 17, 0.96);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+
+.kodflix-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4%;
+  gap: 16px;
+}
+
+.kodflix-logo {
+  color: #e50914;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  user-select: none;
+}
+
+.kodflix-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kodflix-username {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kodflix-logout-btn {
+  padding: 7px 14px;
+  border: 1px solid #e50914;
+  border-radius: 4px;
+  background-color: #e50914;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.kodflix-logout-btn:hover:not(:disabled) {
+  background-color: #f40612;
+  border-color: #f40612;
+}
+
+.kodflix-logout-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.kodflix-main {
+  padding-bottom: 56px;
+}
+
+.kodflix-hero {
+  position: relative;
+  min-height: 76vh;
+  max-height: 760px;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+}
+
+.kodflix-hero-spacer {
+  height: 88px;
+}
+
+.kodflix-hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.92) 0%,
+    rgba(17, 17, 17, 0.55) 45%,
+    rgba(17, 17, 17, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+.kodflix-hero-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 180px;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0) 0%,
+    rgba(17, 17, 17, 0.7) 55%,
+    #111111 100%
+  );
+  pointer-events: none;
+}
+
+.kodflix-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 620px;
+  padding: 120px 4% 110px;
+}
+
+.kodflix-hero-title {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
+.kodflix-hero-overview {
+  margin-top: 16px;
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+
+.kodflix-hero-buttons {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kodflix-btn-play,
+.kodflix-btn-list {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.kodflix-btn-play {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.kodflix-btn-play:hover {
+  background-color: rgba(255, 255, 255, 0.84);
+  transform: scale(1.02);
+}
+
+.kodflix-btn-list {
+  background-color: rgba(109, 109, 110, 0.65);
+  color: #ffffff;
+}
+
+.kodflix-btn-list:hover {
+  background-color: rgba(109, 109, 110, 0.45);
+  transform: scale(1.02);
+}
+
+.kodflix-rows-container {
+  position: relative;
+  z-index: 3;
+  margin-top: -54px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.kodflix-notice {
+  margin: 24px 4% 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(229, 9, 20, 0.45);
+  background-color: rgba(229, 9, 20, 0.1);
+  border-radius: 8px;
+}
+
+.kodflix-notice-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.kodflix-notice-text {
+  margin-top: 6px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.kodflix-rows-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 64px 16px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+}
+
+.kodflix-row {
+  padding: 0 4%;
+}
+
+.kodflix-row-title {
+  font-size: clamp(1.05rem, 1.8vw, 1.32rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.kodflix-row-wrapper {
+  position: relative;
+}
+
+.kodflix-row-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 2px 14px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.kodflix-row-track::-webkit-scrollbar {
+  display: none;
+}
+
+.kodflix-poster-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 170px;
+  aspect-ratio: 2 / 3;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #1f1f1f;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kodflix-poster-card:hover {
+  transform: scale(1.07);
+  z-index: 4;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+}
+
+.kodflix-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kodflix-poster-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 10px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(17, 17, 17, 0.94) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  text-align: left;
+}
+
+.kodflix-poster-card:hover .kodflix-poster-overlay,
+.kodflix-poster-card:focus-visible .kodflix-poster-overlay {
+  opacity: 1;
+}
+
+.kodflix-poster-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.kodflix-poster-rating {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e50914;
+}
+
+.kodflix-row-arrow {
+  position: absolute;
+  top: 10px;
+  bottom: 14px;
+  width: 42px;
+  border: none;
+  background-color: rgba(17, 17, 17, 0.65);
+  color: #ffffff;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.kodflix-row-wrapper:hover .kodflix-row-arrow {
+  opacity: 1;
+}
+
+.kodflix-row-arrow:hover {
+  background-color: rgba(17, 17, 17, 0.9);
+}
+
+.kodflix-row-arrow-left {
+  left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.kodflix-row-arrow-right {
+  right: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.kodflix-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.kodflix-modal {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  background-color: #181818;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+
+.kodflix-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(17, 17, 17, 0.85);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kodflix-modal-close:hover {
+  background-color: #e50914;
+}
+
+.kodflix-modal-banner {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  background-size: cover;
+  background-position: center 20%;
+}
+
+.kodflix-modal-banner-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 110px;
+  background: linear-gradient(180deg, transparent 0%, #181818 100%);
+}
+
+.kodflix-modal-body {
+  padding: 20px 24px 28px;
+}
+
+.kodflix-modal-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.kodflix-modal-meta {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.kodflix-modal-rating {
+  color: #e50914;
+  font-weight: 700;
+}
+
+.kodflix-modal-overview {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 768px) {
+  .kodflix-hero {
+    min-height: 62vh;
+  }
+
+  .kodflix-hero-content {
+    padding: 96px 5% 88px;
+  }
+
+  .kodflix-rows-container {
+    margin-top: -32px;
+    gap: 22px;
+  }
+
+  .kodflix-poster-card {
+    width: 136px;
+  }
+
+  .kodflix-row-arrow {
+    display: none;
+  }
+
+  .kodflix-modal-banner {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kodflix-logo {
+    font-size: 21px;
+  }
+
+  .kodflix-username {
+    max-width: 100px;
+    font-size: 13px;
+  }
+
+  .kodflix-poster-card {
+    width: 120px;
+  }
+
+  .kodflix-btn-play,
+  .kodflix-btn-list {
+    padding: 9px 18px;
+    font-size: 14px;
+  }
+}
